@@ -19,7 +19,7 @@ def check_no_input_output(func):
             field = 'product.template'
         else:
             field = 'product'
-        for sub_records in grouped_slice(records):
+        for sub_records in grouped_slice(records, count=1000):
             ids = list(map(int, sub_records))
             inputs = BOMInput.search([
                     (field, 'in', ids),
